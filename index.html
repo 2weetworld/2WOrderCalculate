@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tính đơn – 2weet World</title>
-<link rel="icon" href="images/logo.png">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -76,11 +76,14 @@ h1,h2,h3,h4,.serif,.tot,.brand-title{
 }
 .topbar-left{display:flex;align-items:center;gap:8px}
 .top-logo{
-  width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;
-  background:#fff;border:1.5px solid var(--lavender);
+  width:38px;height:38px;flex:none;
+  background:transparent;border:0;box-shadow:none;
   display:grid;place-items:center;
 }
-.top-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.top-logo img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  mix-blend-mode:multiply;
+}
 .topbar nav{display:flex;gap:4px}
 .topbar nav a{
   font:600 12px Inter,sans-serif;color:var(--mute);text-decoration:none;
@@ -99,12 +102,25 @@ h1,h2,h3,h4,.serif,.tot,.brand-title{
   padding:22px 18px 20px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden;
 }
 .hero-logo-wrap{
-  width:98px;height:98px;margin:0 auto 10px;border-radius:22px;overflow:hidden;
-  background:#FFFDF9;border:2px solid var(--lavender);padding:4px;
-  box-shadow:0 6px 16px -10px rgba(53,52,46,.25);
+  width:116px;height:116px;margin:0 auto 6px;
+  background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;
   display:grid;place-items:center;
 }
-.hero-logo-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.hero-logo-wrap img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  mix-blend-mode:multiply;
+  filter:drop-shadow(0 6px 12px rgba(53,52,46,.08));
+}
+:root[data-theme="dark"] .top-logo img,
+:root[data-theme="dark"] .hero-logo-wrap img{
+  mix-blend-mode:normal;background:#FFFDF9;border-radius:50%;padding:4px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .top-logo img,
+  :root:not([data-theme="light"]) .hero-logo-wrap img{
+    mix-blend-mode:normal;background:#FFFDF9;border-radius:50%;padding:4px;
+  }
+}
 .hero-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:4px}
 .hero h1{font-size:30px;line-height:1.14;margin:0 0 4px;color:var(--ink)}
 .hero .tagline{font-family:'Noto Serif Display',Georgia,serif;font-style:italic;font-size:15px;color:var(--ink-soft);margin:0 0 14px}
@@ -134,7 +150,13 @@ h1,h2,h3,h4,.serif,.tot,.brand-title{
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:22px 0 12px}
 .sec-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
 .sec-head h2{margin:2px 0 0;font-size:23px;line-height:1.2;color:var(--ink)}
-.sec-link{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sec-link{
+  font:600 12px Inter,sans-serif;color:var(--ink);
+  text-decoration:none;white-space:nowrap;
+  background:var(--paper);border:1px solid var(--line);
+  padding:6px 11px;border-radius:999px;
+}
+.sec-link:hover{border-color:var(--ink)}
 
 /* TABS */
 .tabs{display:flex;gap:7px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
@@ -154,12 +176,11 @@ h1,h2,h3,h4,.serif,.tot,.brand-title{
   background:#FFFFFF;border:2px solid var(--blush);
   overflow:hidden;display:grid;place-items:center;position:relative;
 }
-/* Ảnh bánh gốc là ảnh dọc nền trắng -> object-fit:cover + zoom nhẹ để bánh tràn viền tròn */
 .cc-art img{
-  width:100%;height:100%;object-fit:cover;object-position:center 52%;
-  transform:scale(1.38);display:block;
+  width:100%;height:100%;object-fit:cover;object-position:center 50%;
+  transform:scale(1.08);display:block;
 }
-.cc-art img.is-svg{object-fit:contain;transform:none;padding:7px}
+.cc-art img.is-svg{object-fit:contain;transform:none;padding:7px;background:var(--blush-soft)}
 .cc-body{flex:1;min-width:0}
 .cc-line{font-size:12px;color:var(--mute);font-style:italic;margin-bottom:1px}
 .cc-title-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -190,15 +211,33 @@ h1,h2,h3,h4,.serif,.tot,.brand-title{
 .combo-list{display:grid;gap:9px}
 .combo-card{background:var(--card);border:1.5px solid transparent;border-radius:18px;padding:12px;box-shadow:0 4px 12px -10px rgba(53,52,46,.2)}
 .combo-card.selected{border-color:var(--ink)}
-.combo-top{display:flex;gap:11px;align-items:center}
+.combo-top{display:flex;gap:12px;align-items:center}
 .combo-art{
-  width:82px;height:82px;flex:none;border-radius:16px;
-  background:#fff;border:1px solid var(--line);
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
-  padding:3px;overflow:hidden;
+  width:92px;height:86px;flex:none;border-radius:16px;
+  background:var(--paper);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  padding:6px;overflow:hidden;position:relative;
 }
-.combo-art img{width:46%;height:46%;object-fit:cover;border-radius:50%;margin:-2px;transform:scale(1.15)}
-.combo-art img.is-svg{object-fit:contain;transform:none;border-radius:0}
+.combo-art .c-stack{display:flex;align-items:center;justify-content:center}
+.combo-art .c-stack img{
+  width:40px;height:40px;object-fit:cover;object-position:center 50%;
+  border-radius:50%;border:2px solid #fff;background:#fff;
+  margin-left:-16px;box-shadow:0 2px 6px rgba(53,52,46,.15);
+}
+.combo-art .c-stack img:first-child{margin-left:0}
+.combo-art .c-stack.n2 img{width:44px;height:44px;margin-left:-10px}
+.combo-art .c-stack.n3 img{width:38px;height:38px;margin-left:-14px}
+.combo-art .c-stack.n4 img{width:34px;height:34px;margin-left:-15px}
+.combo-art .c-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%;height:100%;
+  place-items:center;
+}
+.combo-art .c-grid img{
+  width:25px;height:25px;object-fit:cover;object-position:center 50%;
+  border-radius:50%;border:1.5px solid #fff;background:#fff;
+  box-shadow:0 1px 4px rgba(53,52,46,.12);
+}
+.combo-art img.is-svg{object-fit:contain;transform:none;padding:2px;border-radius:50%}
 .combo-info{flex:1;min-width:0}
 .combo-title{font-size:18px;margin:0;color:var(--ink)}
 .combo-sub{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
@@ -243,7 +282,12 @@ h1,h2,h3,h4,.serif,.tot,.brand-title{
 details{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:11px 14px}
 summary{cursor:pointer;font-weight:600;font-size:13.8px;color:var(--ink)}
 .budget{display:flex;align-items:center;gap:8px;margin-top:10px}
-input[type=number],input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink)}
+input[type=number],input[type=text],input[type=tel],select,textarea{
+  width:100%;max-width:100%;min-width:0;font:inherit;padding:10px 12px;
+  border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);
+  box-sizing:border-box;
+}
+.fld>*{min-width:0}
 .sug{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:8px;font-size:13px}
 .sug button{border:0;background:var(--blush);color:var(--ink);font:600 12px Inter,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .fld{display:grid;gap:8px;margin-top:10px}
@@ -280,7 +324,7 @@ input[type=number],input[type=text],input[type=tel],select,textarea{width:100%;f
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (max-width:400px){
   .cc-art{width:82px;height:82px}
-  .combo-art{width:68px;height:68px}
+  .combo-art{width:82px;height:76px}
   .hero h1{font-size:25px}
 }
 </style>
@@ -332,7 +376,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <div class="sec-label">Original Collection · 50g &amp; 75g</div>
       <h2>Thực đơn bánh</h2>
     </div>
-    <a class="sec-link" href="https://my2weetworld.wordpress.com/menu-order/" target="_blank" rel="noopener">Chi tiết ›</a>
+    <a class="sec-link" href="https://my2weetworld.wordpress.com/menu-order/" target="_blank" rel="noopener">Thực đơn chi tiết ›</a>
   </div>
 
   <div class="tabs" role="tablist" aria-label="Phân loại">
@@ -463,21 +507,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* ===== KHỞI TẠO BIẾN $ ĐẦU TIÊN ===== */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const fmt = n => Math.round(n).toLocaleString('vi-VN') + 'đ';
+
 /* =========================================================================
-   1. ĐƯỜNG DẪN ẢNH THẬT BẠN ĐÃ GỬI (đặt trong thư mục images/ trên GitHub)
-   - Đổi đuôi .png -> .jpg/.webp nếu file gốc của bạn khác đuôi.
-   - Nếu ảnh chưa có trong repo, code tự fallback sang SVG để không bị lỗi ảnh.
+   1. ĐƯỜNG DẪN ẢNH THẬT ĐÚNG THEO FILE BẠN ĐÃ UP Ở THƯ MỤC GỐC GITHUB
+   logo.png · blondie.png · brownie.png · chip.png · custard.png · lava.png
    ========================================================================= */
 const ASSETS = {
-  logo: 'images/logo.png',                      // Ảnh 2: Logo bánh chữ W
-  blondie: 'images/classic-blondie.png',        // Ảnh 5: Bánh màu be có hạt đường
-  classic: 'images/classic-chocochips.png',     // Ảnh 6: Bánh có thanh socola
-  custard: 'images/custard-caramel.png',        // Ảnh 7: Bánh socola nhân cam
-  lava: 'images/choco-lava.png',                // Ảnh 8: Bánh đen có 2 miếng đỏ
-  smores: 'images/smores-brownie.png'            // Ảnh 9: Brownie + marshmallow vuông
+  logo: 'logo.png',
+  blondie: 'blondie.png',
+  smores: 'brownie.png',
+  classic: 'chip.png',
+  custard: 'custard.png',
+  lava: 'lava.png'
 };
 
-/* Fallback SVG (dùng tạm nếu file ảnh chưa up lên GitHub) */
+/* Fallback SVG (chỉ dùng khi ảnh lỗi/chưa load kịp) */
 const LOGO_FALLBACK = `data:image/svg+xml;utf8,` + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
   <path d="M70 10 C85 4 96 15 107 20 C120 26 130 38 126 53 C136 66 134 84 123 94 C122 109 108 118 93 119 C82 131 62 133 49 122 C34 123 20 111 18 96 C7 85 9 67 19 57 C15 42 25 28 39 23 C49 13 60 8 70 10Z" fill="#F0F1FF" stroke="#C7CAFF" stroke-width="6.5" stroke-linejoin="round"/>
@@ -496,22 +544,20 @@ const SVG_FALLBACK = {
   lava:`data:image/svg+xml;utf8,`+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#41271A" stroke="#35342E" stroke-width="2"/><path d="M46 41 L59 64 L49 68 L42 45Z" fill="#E35227" stroke="#A63210" stroke-width="1.5"/><path d="M71 45 L64 70 L56 68 L66 46Z" fill="#EC683B" stroke="#B03A14" stroke-width="1.5"/></svg>`)
 };
 
-/* Helper tạo thẻ <img> có ảnh thật + fallback SVG nếu chưa có file */
-function imgTag(realSrc, fallbackSvg, alt, extraClass=''){
+function imgTag(key, alt, extraClass=''){
+  const realSrc = ASSETS[key];
+  const fallback = (key === 'logo') ? LOGO_FALLBACK : (SVG_FALLBACK[key] || LOGO_FALLBACK);
   return `<img src="${realSrc}" alt="${alt}" class="${extraClass}" loading="lazy"
-    onerror="this.onerror=null;this.src='${fallbackSvg}';this.classList.add('is-svg')">`;
+    onerror="this.onerror=null;this.src='${fallback}';this.classList.add('is-svg')">`;
 }
 
-/* Gắn logo thật vào topbar & hero */
-function mountLogo(el, roundedPhoto=false){
-  el.innerHTML = `<img src="${ASSETS.logo}" alt="2weet World Logo"
-    class="${roundedPhoto ? '' : ''}"
-    onerror="this.onerror=null;this.src='${LOGO_FALLBACK}';">`;
+function mountLogo(el){
+  el.innerHTML = imgTag('logo', '2weet World Logo');
 }
-mountLogo($('#topLogo'), true);
+mountLogo($('#topLogo'));
 mountLogo($('#heroLogo'));
 
-/* ===== DỮ LIỆU MÓN MỚI ===== */
+/* ===== DỮ LIỆU MÓN ===== */
 const FL = [
   {id:'blondie',name:'Classic Blondie',line:'Hơi ấm ngày xưa',isNew:1,tags:['Bơ nâu','Chocolate trắng caramel','Bột sữa','Malt','Choco Cereal','Óc chó'],p50:29000,p75:39000},
   {id:'smores',name:"S'more Brownie",line:'Khung hình tuổi thơ',tags:['Chocolate 65%','Marshmallow nướng','Bánh quy giòn','Mứt cam','Óc chó caramel'],p50:29000,p75:39000},
@@ -548,9 +594,6 @@ const state = {
   corp:false
 };
 
-const fmt = n => Math.round(n).toLocaleString('vi-VN') + 'đ';
-const $ = s => document.querySelector(s);
-
 function showToast(msg){
   const t = $('#toast');
   t.textContent = msg;
@@ -575,7 +618,7 @@ function renderMenu(){
       <article class="cookie-card ${qty>0?'selected':''}">
         <div class="cc-top">
           <div class="cc-art">
-            ${imgTag(ASSETS[item.id], SVG_FALLBACK[item.id], item.name)}
+            ${imgTag(item.id, item.name)}
           </div>
           <div class="cc-body">
             <div class="cc-line">${item.line}</div>
@@ -613,13 +656,19 @@ function renderMenu(){
       <div class="combo-list">
         ${COMBOS.map(cb=>{
           const qty = state.comboQty[cb.id];
-          const imgs = cb.contents.map(cid =>
-            imgTag(ASSETS[cid], SVG_FALLBACK[cid], '', '')
-          ).join('');
+          const n = cb.contents.length;
+          let artHtml;
+          if(n <= 4){
+            const imgs = cb.contents.map(cid => imgTag(cid, '')).join('');
+            artHtml = `<div class="c-stack n${n}">${imgs}</div>`;
+          } else {
+            const imgs = cb.contents.map(cid => imgTag(cid, '')).join('');
+            artHtml = `<div class="c-grid">${imgs}</div>`;
+          }
           return `
           <article class="combo-card ${qty>0?'selected':''}">
             <div class="combo-top">
-              <div class="combo-art">${imgs}</div>
+              <div class="combo-art">${artHtml}</div>
               <div class="combo-info">
                 <div class="cc-title-row">
                   <h4 class="combo-title">${cb.name}</h4>
@@ -813,10 +862,10 @@ $('#menuRoot').addEventListener('click', e=>{
   }
 });
 
-document.querySelectorAll('.tab').forEach(btn=>{
+$$('.tab').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     state.tab = btn.dataset.tab;
-    document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', b===btn?'true':'false'));
+    $$('.tab').forEach(b=>b.setAttribute('aria-selected', b===btn?'true':'false'));
     renderMenu();
   });
 });
@@ -953,7 +1002,7 @@ function renderQuiz(){
     <div class="cookie-card" style="margin-bottom:10px">
       <div class="cc-top" style="align-items:center">
         <div class="cc-art" style="width:68px;height:68px">
-          ${imgTag(ASSETS[item.id], SVG_FALLBACK[item.id], item.name)}
+          ${imgTag(item.id, item.name)}
         </div>
         <div class="cc-body">
           <div class="cc-line">${item.line}</div>
