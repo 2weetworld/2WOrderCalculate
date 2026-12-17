@@ -578,11 +578,11 @@ mountLogo($('#heroLogo'));
 
 /* ===== DỮ LIỆU MÓN ===== */
 const FL = [
-  {id:'blondie',name:'Classic Blondie',line:'Hơi ấm ngày xưa',isNew:1,tags:['Bơ nâu','Chocolate trắng caramel','Bột sữa','Malt','Choco Cereal','Óc chó'],p50:29000,p75:39000},
-  {id:'smores',name:"S'more Brownie",line:'Khung hình tuổi thơ',tags:['Chocolate 65%','Marshmallow nướng','Bánh quy giòn','Mứt cam','Óc chó caramel'],p50:29000,p75:39000},
-  {id:'classic',name:'Classic Chocochips',line:'Vị ngọt phương xa',isNew:1,tags:['Bơ nâu','Chocolate 65%','Chocolate sữa','Thanh socola','Óc chó'],p50:29000,p75:39000},
+  {id:'blondie',name:'Classic Blondie',line:'Hơi ấm ngày xưa',isNew:1,tags:['Bơ nâu','Chocolate trắng caramel','Sữa bột','Mạch nha','Choco Cereal','Óc chó'],p50:29000,p75:39000},
+  {id:'smores',name:"S'more Brownie",line:'Khung hình tuổi thơ',tags:['Dark Choco 65%','Marshmallow nướng','Bánh quy giòn','Mứt cam','Óc chó caramel'],p50:29000,p75:39000},
+  {id:'classic',name:'Classic Chocochips',line:'Vị ngọt phương xa',isNew:1,tags:['Bơ nâu','Dark Choco 65%','Chocolate sữa','Sữa bột','Óc chó'],p50:29000,p75:39000},
   {id:'custard',name:'Custard Caramel Choco',line:'Hương caramel của nội',tags:['Caramel miso','Custard','Nutella','Bột cacao','Bột cà phê','Óc chó caramel'],p50:29000,p75:39000},
-  {id:'lava',name:'Choco Lava',line:'Phép màu Socola',tags:['Bơ nâu','Bơ nutella','Bột cacao','Walnut caramel','Oreo vụn','Choco ganache'],p50:29000,p75:39000}
+  {id:'lava',name:'Choco Lava',line:'Phép màu Socola',tags:['Bơ nâu','Bơ nutella','Bột cacao','Walnut caramel','Oreo vụn','Choco Ganache'],p50:29000,p75:39000}
 ];
 
 const COMBOS = [
@@ -987,22 +987,24 @@ $('#budget').addEventListener('input', ()=>{
 });
 
 /* ===== QUIZ ===== */
-const QUIZ_TAGS = ['Bơ nâu','Chocolate trắng caramel','Choco Cereal','Thanh socola','Marshmallow nướng','Brownie đậm','Caramel miso','Custard','Choco Lava','Nutella','Óc chó','Bột cà phê'];
+const QUIZ_TAGS = ['Bơ nâu','Chocolate trắng caramel','Choco Cereal','Dark Choco 65%','Marshmallow nướng','Caramel miso','Custard','Choco Ganache','Nutella','Óc chó','Bột cà phê','Mứt cam','Mạch nha','Sữa bột'];
   
 /* Ảnh cho từng vị: tải file cùng tên lên thư mục chứa index.html */
 const TAG_IMG = {
   'Bơ nâu':'vi-bo-nau.png',
   'Chocolate trắng caramel':'vi-choco-trang.png',
   'Choco Cereal':'vi-cereal.png',
-  'Thanh socola':'vi-thanh-socola.png',
+  'Dark Choco 65%':'vi-dark-choco.png',
   'Marshmallow nướng':'vi-marshmallow.png',
-  'Brownie đậm':'vi-brownie.png',
   'Caramel miso':'vi-caramel-miso.png',
   'Custard':'vi-custard.png',
-  'Choco Lava':'vi-choco-lava.png',
+  'Choco Ganache':'vi-choco-ganache.png',
   'Nutella':'vi-nutella.png',
   'Óc chó':'vi-oc-cho.png',
-  'Bột cà phê':'vi-ca-phe.png'
+  'Bột cà phê':'vi-ca-phe.png',
+  'Mứt cam':'vi-mut-cam.png',
+  'Mạch nha':'vi-mach-nha.png',
+  'Sữa bột':'vi-sua-bot.png'
 };
 
 const quizSelected = new Set();
@@ -1022,8 +1024,6 @@ function renderQuiz(){
     quizSelected.forEach(tag=>{
       const hay = (item.name+' '+item.line+' '+item.tags.join(' ')).toLowerCase();
       if(hay.includes(tag.toLowerCase()) ||
-         (tag==='Brownie đậm' && (item.id==='smores'||item.id==='lava')) ||
-         (tag==='Choco Lava' && item.id==='lava') ||
          (tag==='Caramel miso' && item.id==='custard') ||
          (tag==='Vị cà phê' && item.id==='custard') ||
          (tag==='Marshmallow nướng' && item.id==='smores')) score += 2;
