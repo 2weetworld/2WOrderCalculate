@@ -339,6 +339,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .combo-art .c-grid{grid-template-columns:repeat(3,24px)}
   .combo-art .c-grid img{width:24px;height:24px}
 }
+
+/* GỢI Ý VỊ: thẻ có ảnh */
+#chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#chips .chip{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;border-radius:16px;line-height:1.3}
+#chips .chip img{width:100%;max-width:96px;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--blush-soft)}
 </style>
 </head>
 <body>
@@ -984,11 +989,27 @@ $('#budget').addEventListener('input', ()=>{
 /* ===== QUIZ ===== */
 const QUIZ_TAGS = ['Bơ nâu','Chocolate trắng caramel','Choco Cereal','Thanh socola','Marshmallow nướng','Brownie đậm','Caramel miso','Custard','Choco Lava','Nutella','Óc chó','Bột cà phê'];
   
+/* Ảnh cho từng vị: tải file cùng tên lên thư mục chứa index.html */
+const TAG_IMG = {
+  'Bơ nâu':'vi-bo-nau.png',
+  'Chocolate trắng caramel':'vi-choco-trang.png',
+  'Choco Cereal':'vi-cereal.png',
+  'Thanh socola':'vi-thanh-socola.png',
+  'Marshmallow nướng':'vi-marshmallow.png',
+  'Brownie đậm':'vi-brownie.png',
+  'Caramel miso':'vi-caramel-miso.png',
+  'Custard':'vi-custard.png',
+  'Choco Lava':'vi-choco-lava.png',
+  'Nutella':'vi-nutella.png',
+  'Óc chó':'vi-oc-cho.png',
+  'Bột cà phê':'vi-ca-phe.png'
+};
+
 const quizSelected = new Set();
 
 function renderQuiz(){
   $('#qcount').textContent = `Đã chọn ${quizSelected.size}/5`;
-  $('#chips').innerHTML = QUIZ_TAGS.map(t=>`<button class="chip" type="button" data-tag="${t}" aria-pressed="${quizSelected.has(t)}">${t}</button>`).join('');
+  $('#chips').innerHTML = QUIZ_TAGS.map(t=>`<button class="chip" type="button" data-tag="${t}" aria-pressed="${quizSelected.has(t)}"><img src="${TAG_IMG[t]}" alt="" onerror="this.remove()"><span>${t}</span></button>`).join('');
 
   const res = $('#qres');
   if(quizSelected.size === 0){
