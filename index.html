@@ -82,7 +82,6 @@ h1,h2,h3,h4,.serif,.tot,.brand-title{
 }
 .top-logo img{
   width:100%;height:100%;object-fit:contain;display:block;
-  mix-blend-mode:multiply;
 }
 .topbar nav{display:flex;gap:4px}
 .topbar nav a{
@@ -108,7 +107,6 @@ h1,h2,h3,h4,.serif,.tot,.brand-title{
 }
 .hero-logo-wrap img{
   width:100%;height:100%;object-fit:contain;display:block;
-  mix-blend-mode:multiply;
   filter:drop-shadow(0 6px 12px rgba(53,52,46,.08));
 }
 :root[data-theme="dark"] .top-logo img,
@@ -176,10 +174,10 @@ h1,h2,h3,h4,.serif,.tot,.brand-title{
   background:#FFFFFF;border:2px solid var(--blush);
   overflow:hidden;display:grid;place-items:center;position:relative;
 }
-.cc-art img{
-  width:100%;height:100%;object-fit:cover;object-position:center 50%;
-  transform:scale(1.08);display:block;
-}
+    .cc-art img{
+      width:100%;height:100%;object-fit:contain;object-position:center;
+      transform:none;padding:6px;box-sizing:border-box;display:block;
+    }
 .cc-art img.is-svg{object-fit:contain;transform:none;padding:7px;background:var(--blush-soft)}
 .cc-body{flex:1;min-width:0}
 .cc-line{font-size:12px;color:var(--mute);font-style:italic;margin-bottom:1px}
@@ -218,25 +216,24 @@ h1,h2,h3,h4,.serif,.tot,.brand-title{
   display:flex;align-items:center;justify-content:center;
   padding:6px;overflow:hidden;position:relative;
 }
-.combo-art .c-stack{display:flex;align-items:center;justify-content:center}
-.combo-art .c-stack img{
-  width:40px;height:40px;object-fit:cover;object-position:center 50%;
-  border-radius:50%;border:2px solid #fff;background:#fff;
-  margin-left:-16px;box-shadow:0 2px 6px rgba(53,52,46,.15);
-}
-.combo-art .c-stack img:first-child{margin-left:0}
-.combo-art .c-stack.n2 img{width:44px;height:44px;margin-left:-10px}
-.combo-art .c-stack.n3 img{width:38px;height:38px;margin-left:-14px}
-.combo-art .c-stack.n4 img{width:34px;height:34px;margin-left:-15px}
-.combo-art .c-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%;height:100%;
-  place-items:center;
-}
-.combo-art .c-grid img{
-  width:25px;height:25px;object-fit:cover;object-position:center 50%;
-  border-radius:50%;border:1.5px solid #fff;background:#fff;
-  box-shadow:0 1px 4px rgba(53,52,46,.12);
-}
+    .combo-art .c-stack{
+      display:flex;flex-wrap:wrap;gap:4px;width:100%;
+      align-items:center;align-content:center;justify-content:center;
+    }
+    .combo-art .c-stack img{
+      width:34px;height:34px;margin:0;transform:none;
+      object-fit:contain;object-position:center;
+    }
+    .combo-art .c-stack.n2 img{width:36px;height:36px}
+    .combo-art .c-grid{
+      display:grid;grid-template-columns:repeat(3,24px);gap:6px 3px;
+      width:100%;height:100%;
+      justify-content:center;align-content:center;
+    }
+    .combo-art .c-grid img{
+      width:24px;height:24px;margin:0;transform:none;
+      object-fit:contain;object-position:center;
+    }
 .combo-art img.is-svg{object-fit:contain;transform:none;padding:2px;border-radius:50%}
 .combo-info{flex:1;min-width:0}
 .combo-title{font-size:18px;margin:0;color:var(--ink)}
@@ -357,9 +354,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </header>
 
   <div class="notice-strip">
-    <div>
-      <b>Pre-order trước 20h</b> → nhận bánh mới chiều mai · <a id="ig2" target="_blank" rel="noopener">Nhắn IG</a> kiểm tra tồn kho
-    </div>
+    <span>
+  <b>Pre-order trước 20h</b> → nhận bánh mới chiều mai<br>
+  <a id="ig2" href="https://www.instagram.com/2weetworld_bakery/" target="_blank" rel="noopener">Nhắn IG</a> kiểm tra tồn kho
+</span>
     <span class="notice-badge">1 mẻ/ngày</span>
   </div>
 
@@ -446,8 +444,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <input type="text" id="f-addr" placeholder="Địa chỉ giao bánh" aria-label="Địa chỉ giao">
       <select id="f-cook" aria-label="Độ chín">
         <option>Độ chín: Chuẩn (ngoài giòn nhẹ, trong mềm ẩm)</option>
-        <option>Độ chín: Ẩm hơn (nhân chảy nhiều)</option>
-        <option>Độ chín: Giòn hơn (nướng kỹ cạnh)</option>
+        <option>Độ chín: Mềm ẩm (nhân chảy nhiều)</option>
+        <option>Độ chín: Giòn (nướng kỹ cạnh)</option>
       </select>
       <small>Bánh nướng mẻ mới mỗi ngày, ngon nhất khi dùng trong ngày. Hâm lò vi sóng 20–30 giây hoặc nướng lại 3–5 phút trước khi ăn để nhân chảy và bánh mềm thơm.</small>
       <select id="f-pay" aria-label="Thanh toán">
@@ -455,6 +453,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <option>Thanh toán: COD</option>
         <option>Thanh toán: Cọc 50% (Đơn tiệc / DN từ 20 cái)</option>
       </select>
+      
       <textarea id="f-note" rows="2" placeholder="Ghi chú: đổi vị trong combo, cắt bánh, giờ nhận…" aria-label="Ghi chú"></textarea>
     </div>
   </details>
@@ -485,7 +484,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <section class="sheet" id="quiz" hidden aria-label="Gợi ý vị bánh">
   <div class="wrap">
     <h1 style="margin:0 0 6px;font-size:28px">Bạn thích hương vị nào?</h1>
-    <p class="nudge">Chọn tối đa 5 nguyên liệu/cảm giác bạn thích, mình gợi ý bánh hợp nhất.</p>
+    <p class="nudge">Chọn tối đa 5 hương vị bạn thích, mình gợi ý bánh hợp nhất.</p>
     <p class="nudge" id="qcount" style="margin:14px 0 4px;font-weight:700;color:var(--ink)">Đã chọn 0/5</p>
     <div class="chips" id="chips"></div>
     <h2 style="margin:22px 0 8px">Gợi ý cho bạn</h2>
@@ -968,7 +967,8 @@ $('#budget').addEventListener('input', ()=>{
 });
 
 /* ===== QUIZ ===== */
-const QUIZ_TAGS = ['Bơ nâu','Chocolate trắng caramel','Choco Cereal','Thanh socola','Marshmallow nướng','Brownie đậm','Caramel miso','Custard','Choco Lava','Nutella','Óc chó','Vị cà phê','Đậm đắng','Giòn & mềm ẩm'];
+const QUIZ_TAGS = ['Bơ nâu','Chocolate trắng caramel','Choco Cereal','Thanh socola','Marshmallow nướng','Brownie đậm','Caramel miso','Custard','Choco Lava','Nutella','Óc chó','Bột cà phê'];
+  
 const quizSelected = new Set();
 
 function renderQuiz(){
